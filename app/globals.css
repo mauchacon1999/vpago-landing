@@ -3,13 +3,26 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* V-PAGO Color Palette */
+  --dark-blue: #0B3C61;
+  --lime-green: #4BAF47;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --gray-medium: #6B7280;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-montserrat);
+  
+  /* V-PAGO Color Palette */
+  --color-dark-blue: var(--dark-blue);
+  --color-lime-green: var(--lime-green);
+  --color-white: var(--white);
+  --color-light-gray: var(--light-gray);
+  --color-gray-medium: var(--gray-medium);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +35,25 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+/* Logo color enhancement */
+.logo-enhanced {
+  filter: brightness(1.1) saturate(1.5) contrast(1.15);
+  transition: filter 0.3s ease;
+}
+
+.logo-enhanced:hover {
+  filter: brightness(1.15) saturate(1.6) contrast(1.2);
+}
+
+/* Payment methods bar scroll animation */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
